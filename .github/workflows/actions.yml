@@ -1,10 +1,23 @@
-name: Github Action 연습
+# .github/workflows/actions.yml
 
+name: Github Actions로 테스트 자동화하기
 on: push
 
 jobs:
-  push-job:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: 첫번째 작업
-        run: echo "첫번째 작업 실행중..."
+      - name: Github Repository 불러오기
+        uses: actions/checkout@v5
+
+      - name: Node.js 설치하기
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: 의존성(라이브러리) 설치
+        run: npm ci
+
+      - name: 테스트 실행하기
+        run: npm run test
